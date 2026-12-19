@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Questions Hub</title>
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#18203a; --muted:#5b6482; --line:#d5daea;
+  --brand:#2a3b8f; --brand-ink:#ffffff; --mark:#ffd84a; --danger:#b3261e; --ok:#1d7a4a;
+  --grid:rgba(42,59,143,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#10142a; --surface:#181e3b; --ink:#e8ebf8; --muted:#9aa3c7; --line:#2b3358;
+  --brand:#8ea2ff; --brand-ink:#10142a; --mark:#ffd84a; --danger:#ff8a80; --ok:#5fd39a;
+  --grid:rgba(142,162,255,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;min-height:100vh}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{background:var(--surface);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{font:700 1.25rem Georgia,serif;margin-right:auto;cursor:pointer;background:none;border:0;padding:0}
+.logo span{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button,.icon-btn{background:none;border:1px solid transparent;padding:6px 12px;border-radius:6px;cursor:pointer}
+nav button:hover,.icon-btn:hover{border-color:var(--line)}
+nav button[aria-current="page"]{border-color:var(--ink);background:var(--mark);color:#18203a;font-weight:600}
+.who{font-size:.85rem;color:var(--muted)}
+
+/* shared */
+main{padding:26px 0 60px}
+.card{background:var(--surface);border:1.5px solid var(--ink);border-radius:4px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.btn{background:var(--brand);color:var(--brand-ink);border:1.5px solid var(--ink);border-radius:4px;padding:9px 18px;cursor:pointer;font-weight:600;box-shadow:2px 2px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.small{padding:4px 10px;font-size:.85rem}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+.msg{padding:9px 12px;border-radius:4px;margin-top:14px;border:1.5px solid;font-size:.92rem}
+.msg.err{color:var(--danger);border-color:var(--danger)}
+.msg.ok{color:var(--ok);border-color:var(--ok)}
+.empty{text-align:center;padding:34px 10px;color:var(--muted)}
+.pill{display:inline-block;padding:1px 10px;border:1.5px solid var(--ink);border-radius:99px;font-size:.78rem;background:var(--mark);color:#18203a;font-weight:600}
+.meta{font-size:.84rem;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:180px}
+
+/* auth */
+.auth{max-width:420px;margin:30px auto}
+.tabs{display:flex;margin-bottom:6px}
+.tabs button{flex:1;padding:9px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--mark);color:#18203a}
+.tabs button:first-child{border-radius:4px 0 0 4px}.tabs button:last-child{border-radius:0 4px 4px 0;border-left:0}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem)}
+.hero p{color:var(--muted);max-width:56ch;margin:0 0 18px}
+
+/* items */
+.list{display:grid;gap:16px;margin-top:18px}
+.item h3{margin:0}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.item p{margin:8px 0}
+.file{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 10px;border:1.5px dashed var(--line);border-radius:4px;flex-wrap:wrap}
+.file img{max-width:100%;max-height:340px;border-radius:4px;border:1px solid var(--line);display:block;margin-top:8px}
+.preview{width:100%}
+.reply{border-left:4px solid var(--mark);padding:4px 0 4px 12px;margin:10px 0}
+.stats{display:flex;gap:16px;margin:14px 0 4px;flex-wrap:wrap}
+.stat{font-size:.9rem}.stat b{font:700 1.5rem Georgia,serif;display:block}
+@media (max-width:560px){.bar{gap:8px}.who{width:100%}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .08s,box-shadow .08s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <button class="logo" id="logo" aria-label="Go to home"><span>Interview</span> Questions Hub</button>
+    <nav id="nav" class="hidden" aria-label="Main">
+      <button data-go="home">Home</button>
+      <button data-go="upload">Upload</button>
+      <button data-go="queries">Queries</button>
+    </nav>
+    <span class="who hidden" id="who"></span>
+    <button class="icon-btn" id="theme" aria-label="Toggle light or dark mode">Dark mode</button>
+    <button class="icon-btn hidden" id="logout">Log out</button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+(() => {
+"use strict";
+const MAX_BYTES = 1.5 * 1024 * 1024;
+const ALLOWED = { "image/png":"PNG", "image/jpeg":"JPEG", "application/pdf":"PDF", "text/plain":"TXT" };
+const K = { users:"ih_users", uploads:"ih_uploads", queries:"ih_queries", session:"ih_session", theme:"ih_theme" };
+
+const $ = (s, r=document) => r.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtDate = t => new Date(t).toLocaleDateString(undefined, { day:"numeric", month:"short", year:"numeric" });
+
+async function hash(pw) {
+  try {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ih-salt:" + pw));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    let h = 5381; for (const c of "ih-salt:" + pw) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0;
+    return "f" + h.toString(16);
+  }
+}
+
+/* ---------- theme ---------- */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem(K.theme, t);
+  $("#theme").textContent = t === "dark" ? "Light mode" : "Dark mode";
+}
+setTheme(localStorage.getItem(K.theme) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* ---------- seed data ---------- */
+if (!localStorage.getItem(K.uploads)) {
+  const now = Date.now();
+  save(K.uploads, [
+    { id:uid(), company:"Infosys", type:"TXT", name:"infosys-round1.txt", by:"1BI26CB001", at:now-864e5*3,
+      details:"Aptitude and basic coding round. Questions were from arrays and strings.",
+      text:"1. Reverse a string without using built-in functions.\n2. Find the second largest number in an array.\n3. Explain the difference between stack and queue.\n4. What is normalization in DBMS?" },
+    { id:uid(), company:"TCS", type:"TXT", name:"tcs-hr.txt", by:"1BI26CB002", at:now-864e5*1,
+      details:"HR round, about 15 minutes.",
+      text:"1. Tell me about yourself.\n2. Why do you want to join TCS?\n3. Are you willing to relocate?\n4. Describe a team project you worked on." }
+  ]);
+}
+if (!localStorage.getItem(K.queries)) {
+  save(K.queries, [
+    { id:uid(), text:"How many rounds does TCS NQT usually have?", by:"1BI26CB002", at:Date.now()-864e5,
+      replies:[{ id:uid(), text:"Usually one online test followed by technical and HR interviews.", by:"1BI26CB001", at:Date.now()-432e5 }] }
+  ]);
+}
+
+/* ---------- auth ---------- */
+const session = () => load(K.session, null);
+function requireAuth() { if (!session()) { show("auth"); return false; } return true; }
+
+/* ---------- routing ---------- */
+let current = "home", searchTerm = "";
+const views = { auth:viewAuth, home:viewHome, upload:viewUpload, queries:viewQueries };
+function show(v) {
+  const s = session();
+  if (!s && v !== "auth") v = "auth";
+  if (s && v === "auth") v = "home";
+  current = v;
+  $("#nav").classList.toggle("hidden", !s);
+  $("#logout").classList.toggle("hidden", !s);
+  $("#who").classList.toggle("hidden", !s);
+  if (s) $("#who").textContent = s.name + " (" + s.usn + ")";
+  document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === v ? "page" : "false"));
+  views[v]();
+  window.scrollTo(0, 0);
+}
+$("#nav").onclick = e => { const g = e.target.dataset.go; if (g) show(g); };
+$("#logo").onclick = () => show("home");
+$("#logout").onclick = () => { localStorage.removeItem(K.session); show("auth"); };
+
+/* ---------- auth view ---------- */
+function viewAuth() {
+  let mode = "login";
+  const render = () => {
+    app.innerHTML = `
+    <div class="hero"><h1>Interview questions from seniors, in one place.</h1>
+    <p>Log in with your USN to search questions by company, upload what you were asked, and ask doubts.</p></div>
+    <div class="card auth">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-login" aria-selected="${mode==="login"}">Log in</button>
+        <button role="tab" id="t-reg" aria-selected="${mode==="reg"}">Register</button>
+      </div>
+      <form id="f" novalidate>
+        ${mode==="reg" ? `<label for="name">Full name</label><input type="text" id="name" autocomplete="name">` : ""}
+        <label for="usn">USN</label><input type="text" id="usn" autocomplete="username" placeholder="e.g. 1BI26CB001">
+        <label for="pw">Password</label><input type="password" id="pw" autocomplete="${mode==="reg"?"new-password":"current-password"}">
+        ${mode==="reg" ? `<div class="hint">At least 6 characters.</div>` : ""}
+        <div id="out" role="alert"></div>
+        <p><button class="btn" type="submit">${mode==="reg" ? "Create account" : "Log in"}</button></p>
+      </form>
+    </div>`;
+    $("#t-login").onclick = () => { mode = "login"; render(); };
+    $("#t-reg").onclick = () => { mode = "reg"; render(); };
+    $("#f").onsubmit = async e => {
+      e.preventDefault();
+      const out = $("#out"), usn = $("#usn").value.trim().toUpperCase(), pw = $("#pw").value;
+      const err = m => out.innerHTML = `<div class="msg err">${esc(m)}</div>`;
+      if (!/^[A-Z0-9]{6,15}$/.test(usn)) return err("Enter a valid USN: 6 to 15 letters and numbers.");
+      if (!pw) return err("Enter your password.");
+      const users = load(K.users, []);
+      if (mode === "reg") {
+        const name = $("#name").value.trim();
+        if (!name) return err("Enter your full name.");
+        if (pw.length < 6) return err("Use a password with at least 6 characters.");
+        if (users.some(u => u.usn === usn)) return err("This USN is already registered. Log in instead.");
+        users.push({ usn, name, pw: await hash(pw) });
+        if (!save(K.users, users)) return err("Could not save your account. Storage is full.");
+        localStorage.setItem(K.session, JSON.stringify({ usn, name }));
+      } else {
+        const u = users.find(x => x.usn === usn);
+        if (!u || u.pw !== await hash(pw)) return err("USN or password is incorrect.");
+        localStorage.setItem(K.session, JSON.stringify({ usn, name:u.name }));
+      }
+      show("home");
+    };
+  };
+  render();
+}
+
+/* ---------- home ---------- */
+function viewHome() {
+  const uploads = load(K.uploads, []).sort((a, b) => b.at - a.at);
+  const queries = load(K.queries, []);
+  const companies = new Set(uploads.map(u => u.company.toLowerCase())).size;
+  app.innerHTML = `
+    <div class="hero"><h1>Latest interview questions</h1></div>
+    <div class="row">
+      <input type="search" id="q" class="grow" placeholder="Search by company name" aria-label="Search by company name" value="${esc(searchTerm)}">
+      <button class="btn" id="go-up">Upload questions</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${uploads.length}</b>uploads</div>
+      <div class="stat"><b>${companies}</b>companies</div>
+      <div class="stat"><b>${queries.length}</b>queries</div>
+    </div>
+    <div class="list" id="list"></div>`;
+  $("#go-up").onclick = () => show("upload");
+  const draw = () => {
+    const t = searchTerm.trim().toLowerCase();
+    const res = uploads.filter(u => u.company.toLowerCase().includes(t));
+    $("#list").innerHTML = res.length ? res.map(itemHTML).join("") :
+      `<div class="card empty">${t ? `No uploads found for "${esc(searchTerm)}". Check the spelling or upload the first one.` : "No uploads yet. Be the first to upload questions."}</div>`;
+  };
+  $("#q").oninput = e => { searchTerm = e.target.value; draw(); };
+  $("#list").onclick = listClick;
+  draw();
+}
+function itemHTML(u) {
+  const mine = session() && session().usn === u.by;
+  return `<article class="card item" data-id="${u.id}">
+    <div class="top"><h3>${esc(u.company)}</h3><span class="pill">${esc(u.type)}</span></div>
+    <div class="meta">Uploaded by ${esc(u.by)} on ${fmtDate(u.at)}</div>
+    ${u.details ? `<p>${esc(u.details)}</p>` : ""}
+    <div class="file"><span>${esc(u.name)}</span>
+      <button class="btn small ghost" data-act="view">View</button>
+      <button class="btn small ghost" data-act="dl">Download</button>
+      ${mine ? `<button class="btn small ghost" data-act="del">Delete</button>` : ""}
+    </div>
+    <div class="preview"></div>
+  </article>`;
+}
+function listClick(e) {
+  const act = e.target.dataset.act; if (!act) return;
+  const card = e.target.closest("[data-id]"), id = card.dataset.id;
+  const uploads = load(K.uploads, []), u = uploads.find(x => x.id === id); if (!u) return;
+  const pv = $(".preview", card);
+  if (act === "view") {
+    if (pv.innerHTML) { pv.innerHTML = ""; e.target.textContent = "View"; return; }
+    e.target.textContent = "Hide";
+    if (u.text != null) pv.innerHTML = `<pre style="white-space:pre-wrap;font:inherit;margin:8px 0 0">${esc(u.text)}</pre>`;
+    else if (u.type === "PDF") pv.innerHTML = `<iframe title="${esc(u.name)}" src="${u.data}" style="width:100%;height:420px;border:1px solid var(--line);margin-top:8px"></iframe>`;
+    else pv.innerHTML = `<img src="${u.data}" alt="Interview questions from ${esc(u.company)}">`;
+  }
+  if (act === "dl") {
+    const a = document.createElement("a");
+    a.download = u.name;
+    a.href = u.text != null ? URL.createObjectURL(new Blob([u.text], { type:"text/plain" })) : u.data;
+    a.click();
+  }
+  if (act === "del" && confirm("Delete this upload?")) {
+    save(K.uploads, uploads.filter(x => x.id !== id)); show("home");
+  }
+}
+
+/* ---------- upload ---------- */
+function viewUpload() {
+  app.innerHTML = `
+  <div class="card" style="max-width:600px;margin:0 auto">
+    <h2>Upload interview questions</h2>
+    <form id="f" novalidate>
+      <label for="co">Company name</label><input type="text" id="co" placeholder="e.g. Wipro">
+      <label for="dt">Details (optional)</label>
+      <textarea id="dt" placeholder="Round, role, difficulty, anything that helps juniors"></textarea>
+      <label for="fl">File</label><input type="file" id="fl" accept=".png,.jpg,.jpeg,.pdf,.txt">
+      <div class="hint">PNG, JPEG, PDF or TXT, up to 1.5 MB.</div>
+      <div id="out" role="alert"></div>
+      <p><button class="btn" type="submit">Upload</button></p>
+    </form>
+  </div>`;
+  $("#f").onsubmit = e => {
+    e.preventDefault();
+    const out = $("#out"), err = m => out.innerHTML = `<div class="msg err">${esc(m)}</div>`;
+    const company = $("#co").value.trim(), file = $("#fl").files[0];
+    if (!company) return err("Enter the company name.");
+    if (!file) return err("Choose a file to upload.");
+    const type = ALLOWED[file.type] || (/\.txt$/i.test(file.name) ? "TXT" : null);
+    if (!type) return err("This file type is not allowed. Upload a PNG, JPEG, PDF or TXT file.");
+    if (file.size > MAX_BYTES) return err("File is larger than 1.5 MB. Compress it or upload a smaller file.");
+    const rec = { id:uid(), company, type, name:file.name, details:$("#dt").value.trim(), by:session().usn, at:Date.now() };
+    const finish = () => {
+      const all = load(K.uploads, []); all.push(rec);
+      if (!save(K.uploads, all)) return err("Browser storage is full. Delete an old upload and try again.");
+      searchTerm = ""; show("home");
+    };
+    const r = new FileReader();
+    r.onerror = () => err("Could not read the file. Try again.");
+    if (type === "TXT") { r.onload = () => { rec.text = r.result; finish(); }; r.readAsText(file); }
+    else { r.onload = () => { rec.data = r.result; finish(); }; r.readAsDataURL(file); }
+  };
+}
+
+/* ---------- queries ---------- */
+function viewQueries() {
+  const draw = () => {
+    const qs = load(K.queries, []).sort((a, b) => b.at - a.at);
+    $("#qlist").innerHTML = qs.length ? qs.map(q => `
+      <article class="card item" data-q="${q.id}">
+        <h3>${esc(q.text)}</h3>
+        <div class="meta">Asked by ${esc(q.by)} on ${fmtDate(q.at)}</div>
+        ${q.replies.map(r => `<div class="reply">${esc(r.text)}<div class="meta">${esc(r.by)}, ${fmtDate(r.at)}</div></div>`).join("")}
+        <form class="rf row" style="margin-top:12px">
+          <input type="text" class="grow" placeholder="Write a reply" aria-label="Write a reply">
+          <button class="btn small" type="submit">Reply</button>
+        </form>
+      </article>`).join("") : `<div class="card empty">No queries yet. Ask the first one.</div>`;
+  };
+  app.innerHTML = `
+    <h2>Queries</h2>
+    <form id="qf" class="card"><label for="qt" style="margin-top:0">Ask a question</label>
+      <div class="row"><input type="text" id="qt" class="grow" placeholder="e.g. What topics come in Cognizant's coding round?">
+      <button class="btn" type="submit">Post query</button></div>
+      <div id="out" role="alert"></div></form>
+    <div class="list" id="qlist"></div>`;
+  $("#qf").onsubmit = e => {
+    e.preventDefault();
+    const t = $("#qt").value.trim();
+    if (!t) return $("#out").innerHTML = `<div class="msg err">Type your question before posting.</div>`;
+    const qs = load(K.queries, []);
+    qs.push({ id:uid(), text:t, by:session().usn, at:Date.now(), replies:[] });
+    save(K.queries, qs); $("#qt").value = ""; $("#out").innerHTML = ""; draw();
+  };
+  $("#qlist").onsubmit = e => {
+    e.preventDefault();
+    const inp = $("input", e.target), t = inp.value.trim(); if (!t) return;
+    const id = e.target.closest("[data-q]").dataset.q, qs = load(K.queries, []);
+    qs.find(x => x.id === id).replies.push({ id:uid(), text:t, by:session().usn, at:Date.now() });
+    save(K.queries, qs); draw();
+  };
+  draw();
+}
+
+show("home");
+})();
+</script>
+</body>
+</html>
